@@ -40,9 +40,14 @@
   .bm-corner:hover{animation:bmbeat .8s ease-in-out infinite;}
   .bm-storypage{transform-origin:left center;transition:transform .5s cubic-bezier(.3,.7,.3,1), opacity .3s ease;}
   @media (max-width:760px){
-    nav[style*="position:fixed"]{ padding:12px 16px !important; }
-    nav[style*="position:fixed"] > div{ gap:10px !important; }
-    .bm-navlink{ display:none !important; }
+    .bm-nav{ padding:10px 14px 0 !important; flex-wrap:wrap !important; column-gap:8px; }
+    .bm-nav > div{ display:contents !important; }
+    .bm-nav > a:first-child{ flex:1 1 auto; min-width:0; gap:8px !important; }
+    .bm-nav > a:first-child img{ width:34px !important; height:34px !important; }
+    .bm-nav > a:first-child span{ font-size:18px !important; letter-spacing:.1em !important; }
+    #bm-lang{ padding:5px 10px !important; }
+    #t-cta-commander{ padding:8px 13px !important; font-size:12px !important; }
+    .bm-navlink{ order:5; flex:1 1 0; text-align:center; padding:11px 2px 10px; margin-top:8px; border-top:1px solid var(--line); font-size:12.5px !important; white-space:nowrap; }
     section{ padding-left:20px !important; padding-right:20px !important; }
     .bm-winerow{ grid-template-columns:1fr !important; }
     .bm-winegrid{ grid-template-columns:1fr !important; }
@@ -82,7 +87,7 @@
 <div style="overflow-x:hidden;">
 
 <!-- NAV -->
-<nav style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(236,230,217,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);">
+<nav class="bm-nav" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(236,230,217,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);">
   <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);">
     <img src="logos/mark.png" alt="" style="width:42px;height:42px;object-fit:contain;display:block;">
     <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:23px;letter-spacing:.14em;">BEMVINHOS</span>
@@ -624,7 +629,7 @@
       <div class="bm-feat-pay" style="text-align:center;min-width:0;">
         <div id="t-feat-price" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;">85 $</div>
         <div id="t-feat-incl" style="font-size:11.5px;color:rgba(245,240,230,.75);margin-bottom:6px;">par personne · taxes et pourboire inclus</div>
-        <div id="t-feat-spots" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:4px;">30 places assises</div>
+        <div id="t-feat-spots" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:4px;">Plus que 12 places sur 30</div>
         <div id="t-feat-close" style="font-size:12px;color:rgba(245,240,230,.7);margin-bottom:14px;">Réservez avant le 19 novembre</div>
         <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
           <button onClick="{{ seatDec }}" style="width:30px;height:30px;border:1px solid rgba(245,240,230,.4);background:transparent;color:#F5F0E6;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">−</button>
@@ -902,7 +907,7 @@ class Component extends DCLogic {
     // Private codes — not guessable. Friends = 75 %, restaurants = 50 %.
     'VIP75@BEM': { pct: 75, label: 'Ami·e — 75 %' },
     'VIP50@VINHOS': { pct: 50, label: 'Restaurant — 50 %' },
-    'AIRBUS50@BEM': { pct: 50, label: 'Airbus — 50 %' },
+    'TASTING40@BEM': { pct: 40, label: 'Dégustation — 40 %' },
   };
   lookupPromo(raw) {
     const key = (raw || '').trim().toUpperCase();
@@ -1107,7 +1112,7 @@ class Component extends DCLogic {
     't-feat-mon': { fr: 'NOV 2026', en: 'NOV 2026' },
     't-feat-desc': { fr: '19 h 15 au', en: '7:15 pm at' },
     't-feat-desc2': { fr: "201, place d'Youville. Servis du plus léger au plus riche.", en: "201 Place d'Youville. Served lightest to richest." },
-    't-feat-spots': { fr: '30 places assises', en: '30 seats' },
+    't-feat-spots': { fr: 'Plus que 12 places sur 30', en: 'Only 12 of 30 seats left' },
     't-feat-close': { fr: 'Réservez avant le 19 novembre', en: 'Reservations close November 19' },
     't-menu-eye': { fr: "Le menu, dans l'ordre du service", en: 'The menu, in order of service' },
     't-notify-title': { fr: 'Soyez au courant des prochaines dégustations', en: 'Be first to know about upcoming tastings' },
