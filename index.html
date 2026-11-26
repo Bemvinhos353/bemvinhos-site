@@ -615,7 +615,7 @@
     </div>
 
     <!-- featured next event -->
-    <div id="billet" class="bm-feat" style="background:var(--ink);color:var(--bg);border-radius:12px;padding:38px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:24px;">
+    <div id="billet" class="bm-feat" style="background:var(--ink);color:var(--bg);border-radius:12px;padding:38px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:12px;">
       <div class="bm-feat-date" style="text-align:center;border-right:1px solid rgba(245,240,230,.2);padding-right:36px;">
         <div id="t-feat-wd" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);">JEUDI</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;line-height:1;">26</div>
@@ -629,20 +629,32 @@
       <div class="bm-feat-pay" style="text-align:center;min-width:0;">
         <div id="t-feat-price" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;">85 $</div>
         <div id="t-feat-incl" style="font-size:11.5px;color:rgba(245,240,230,.75);margin-bottom:6px;">par personne · taxes et pourboire inclus</div>
-        <div id="t-feat-spots" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:4px;">Plus que 12 places sur 30</div>
-        <div id="t-feat-close" style="font-size:12px;color:rgba(245,240,230,.7);margin-bottom:14px;">Réservez avant le 19 novembre</div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
-          <button onClick="{{ seatDec }}" style="width:30px;height:30px;border:1px solid rgba(245,240,230,.4);background:transparent;color:#F5F0E6;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">−</button>
-          <span style="font-size:14px;min-width:70px;">{{ seatLabel }}</span>
-          <button onClick="{{ seatInc }}" style="width:30px;height:30px;border:1px solid rgba(245,240,230,.4);background:transparent;color:#F5F0E6;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">+</button>
-        </div>
-        <button onClick="{{ payTasting }}" style="display:block;width:100%;background:#F5F0E6;color:var(--wine);border:none;border-radius:40px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;margin-bottom:8px;">{{ payTastingLabel }}</button>
-        <sc-if value="{{ tastingErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#F2B8A8;margin-bottom:8px;">{{ tastingErrMsg }}</div></sc-if>
+        <div id="t-feat-soldout" style="display:inline-block;margin-top:10px;padding:10px 22px;border:2px solid #F5F0E6;border-radius:40px;font-family:'Courier Prime',monospace;font-size:15px;font-weight:700;letter-spacing:.22em;color:#F5F0E6;">COMPLET</div>
+        <div id="t-feat-thanks" style="font-size:12px;color:rgba(245,240,230,.7);margin-top:10px;">Merci à tous nos invités !</div>
       </div>
+      <div style="display:flex;flex-direction:column;align-items:center;grid-column:1 / -1;margin:-14px 0 -18px;">
+      <button onClick="{{ toggleMenu }}" aria-label="Voir le menu" style="background:none;border:none;cursor:pointer;padding:8px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <svg width="34" height="30" viewBox="0 0 34 30" fill="none" style="animation:bmvine 2.6s ease-in-out infinite;">
+          <path d="M17 3c-3.4 1.6-5.6 4.4-5.6 7.6 0 2.4 1.5 4 3.6 4 1.8 0 3-1.1 3-2.6 0-1.3-.9-2.2-2-2.2" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M17 3c3.4 1.6 5.6 4.4 5.6 7.6" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12.2" cy="17.4" r="2.5" fill="var(--wine)"/>
+          <circle cx="17" cy="19.6" r="2.5" fill="var(--wine)"/>
+          <circle cx="21.8" cy="17.4" r="2.5" fill="var(--wine)"/>
+          <circle cx="17" cy="24.4" r="2.3" fill="var(--wine-deep)"/>
+        </svg>
+        <span id="t-menu-toggle" style="font-family:'Courier Prime',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,230,.85);">Voir le menu</span>
+        <svg width="20" height="9" viewBox="0 0 20 9" fill="none" style="animation:bmcue 1.9s ease-in-out infinite;transform:rotate({{ menuArrowDeg }}deg);">
+          <path d="M2 2l8 5 8-5" stroke="#D98B7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
     </div>
 
-    <!-- pairing menu -->
-    <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 38px;margin-bottom:48px;">
+    <!-- pairing menu (hidden until "Voir le menu") -->
+    
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:bmrise .5s ease-out both;margin-bottom:48px;">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 38px;margin-bottom:0;">
       <div id="t-menu-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Le menu, dans l'ordre du service</div>
       <div style="display:flex;flex-direction:column;">
         <sc-for list="{{ pairings }}" as="p" hint-placeholder-count="6">
@@ -660,6 +672,26 @@
         </sc-for>
       </div>
     </div>
+    </div>
+    </sc-if>
+
+    <!-- next tasting -->
+    <div class="bm-feat" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:30px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:24px;">
+      <div class="bm-feat-date" style="text-align:center;border-right:1px solid var(--line);padding-right:36px;">
+        <div id="t-next-mon" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;color:var(--wine);">DÉCEMBRE</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1.1;">TBD</div>
+        <div style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);">2026</div>
+      </div>
+      <div>
+        <div id="t-next-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;">PROCHAINE DÉGUSTATION</div>
+        <h3 id="t-next-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin:0 0 6px;">Date et lieu à confirmer</h3>
+        <p id="t-next-desc" style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;">Inscrivez-vous plus bas pour être les premiers avisés.</p>
+      </div>
+      <div class="bm-feat-pay" style="text-align:center;">
+        <a id="t-next-btn" href="#t-notify-title" style="display:inline-block;background:var(--wine);color:#F5F0E6;text-decoration:none;border-radius:40px;padding:12px 24px;font-size:14px;font-weight:600;white-space:nowrap;">Me tenir informé</a>
+      </div>
+    </div>
+
 
     <!-- registry -->
     <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;align-items:center;">
@@ -877,6 +909,7 @@ class Component extends DCLogic {
     reserveTag: '',
     reviewDone: false,
     reviewsOpen: false,
+    menuOpen: false,
   };
 
   lang = 'fr';
@@ -1112,6 +1145,13 @@ class Component extends DCLogic {
     't-feat-mon': { fr: 'NOV 2026', en: 'NOV 2026' },
     't-feat-desc': { fr: '19 h 15 au', en: '7:15 pm at' },
     't-feat-desc2': { fr: "201, place d'Youville. Servis du plus léger au plus riche.", en: "201 Place d'Youville. Served lightest to richest." },
+    't-feat-soldout': { fr: 'COMPLET', en: 'SOLD OUT' },
+    't-feat-thanks': { fr: 'Merci à tous nos invités !', en: 'Thank you to all our guests!' },
+    't-next-mon': { fr: 'DÉCEMBRE', en: 'DECEMBER' },
+    't-next-eye': { fr: 'PROCHAINE DÉGUSTATION', en: 'NEXT TASTING' },
+    't-next-title': { fr: 'Date et lieu à confirmer', en: 'Date and venue to be confirmed' },
+    't-next-desc': { fr: 'Inscrivez-vous plus bas pour être les premiers avisés.', en: 'Sign up below to be the first to know.' },
+    't-next-btn': { fr: 'Me tenir informé', en: 'Keep me posted' },
     't-feat-spots': { fr: 'Plus que 12 places sur 30', en: 'Only 12 of 30 seats left' },
     't-feat-close': { fr: 'Réservez avant le 19 novembre', en: 'Reservations close November 19' },
     't-menu-eye': { fr: "Le menu, dans l'ordre du service", en: 'The menu, in order of service' },
@@ -1133,6 +1173,7 @@ class Component extends DCLogic {
     't-f2-lbl': { fr: 'Facture 2', en: 'Invoice 2' },
     't-pay-f1': { fr: 'BEMVINHOS · Facture 1', en: 'BEMVINHOS · Invoice 1' },
     't-av-toggle': { fr: 'Voir les avis', en: 'See the reviews' },
+    't-menu-toggle': { fr: 'Voir le menu', en: 'See the menu' },
     't-av-form-title': { fr: 'Laissez-nous un mot', en: 'Leave us a word' },
     't-av-form-lead': { fr: 'Votre avis nous est envoyé par courriel. Nous le publions sur le site seulement avec votre accord.', en: 'Your review is emailed to us. We publish it on the site only with your consent.' },
     't-con-eye': { fr: 'Parlons-nous', en: 'Let\u2019s talk' },
@@ -1742,6 +1783,9 @@ class Component extends DCLogic {
       reviewsOpen: this.state.reviewsOpen,
       reviewsArrowDeg: this.state.reviewsOpen ? 180 : 0,
       toggleReviews: () => this.setState((s) => ({ reviewsOpen: !s.reviewsOpen })),
+      menuOpen: this.state.menuOpen,
+      menuArrowDeg: this.state.menuOpen ? 180 : 0,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
       toggleLang: this.toggleLang,
       galleryOpen: this.state.galleryOpen,
       toggleGallery: () => this.setState((s) => ({ galleryOpen: !s.galleryOpen })),
