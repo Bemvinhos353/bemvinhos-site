@@ -1277,7 +1277,8 @@ class Component extends DCLogic {
   loadWineSheet() {
     const url = this.WINE_SHEET_CSV_URL || (this.USE_LOCAL_CSV ? 'data/wines.csv' : '');
     if (!url) return;
-    fetch(url)
+    // never use a cached copy — stock / prices must always be current
+    fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now(), { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error('http'); return r.text(); })
       .then((txt) => {
         const data = this.wineriesFromCsv(txt);
