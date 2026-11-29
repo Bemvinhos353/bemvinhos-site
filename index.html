@@ -86,6 +86,19 @@
 
 <div style="overflow-x:hidden;">
 
+<!-- PAYMENT CONFIRMATION -->
+<sc-if value="{{ paidOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePaid }}" style="position:fixed;inset:0;z-index:190;background:rgba(35,32,27,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;">
+    <div onClick="{{ stop }}" style="background:var(--bg);border-radius:14px;width:460px;max-width:100%;padding:38px 32px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);">
+      <div style="width:58px;height:58px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-size:28px;">✓</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin:0 0 14px;">{{ paidTitle }}</h3>
+      <p style="font-size:15px;line-height:1.6;color:var(--ink);margin:0 0 10px;">{{ paidLine1 }}</p>
+      <p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 24px;text-wrap:pretty;">{{ paidLine2 }}</p>
+      <button onClick="{{ closePaid }}" style="background:var(--wine);color:#F5F0E6;border:none;border-radius:40px;padding:13px 30px;font-size:14px;font-weight:600;cursor:pointer;">{{ paidClose }}</button>
+    </div>
+  </div>
+</sc-if>
+
 <!-- NAV -->
 <nav class="bm-nav" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(236,230,217,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);">
   <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);">
@@ -910,6 +923,7 @@ class Component extends DCLogic {
     reviewDone: false,
     reviewsOpen: false,
     menuOpen: false,
+    paidPopup: null,
   };
 
   lang = 'fr';
@@ -980,7 +994,9 @@ class Component extends DCLogic {
   //  arrive at the SAQ, e.g.  COMING_SOON_WINERIES = [];
   // ===========================================================================
   COMING_SOON_WINERIES = ['Vinha dos 9'];
-  isComingSoon(wineryName) { return this.COMING_SOON_WINERIES.includes(wineryName); }
+  // Opens automatically on this date (Montréal time). Must match the Stripe file.
+  COMING_SOON_UNTIL = Date.parse('2026-12-06T00:00:00-05:00');
+  isComingSoon(wineryName) { return Date.now() < this.COMING_SOON_UNTIL && this.COMING_SOON_WINERIES.includes(wineryName); }
 
   // Available cases for a wine. null/undefined stock = unlimited (no cap).
   stockFor(id) {
@@ -1035,7 +1051,7 @@ class Component extends DCLogic {
       noteEn: "At the heart of Torres Vedras, a family quinta blending Portuguese grapes with precise stainless-steel vinification.",
       wines: [
         { id: 'folg-branco', name: 'Folgorosa Branco', vintage: '2021', grapes: 'Arinto 50% · Viosinho 30% · Viognier 20%', alc: '12,5 %', note: 'Jaune pâle, agrumes frais, mangue et ananas. Vif et fruité, belle acidité.', noteEn: 'Pale yellow, fresh citrus, mango and pineapple. Vivid and fruity, lovely acidity.', pairing: 'Poissons et salades', pairingEn: 'Fish and salads', price: '21,95 $', priceNum: 21.95, saqCaseNum: 108.60, feeCaseNum: 23.10, stockCases: 15, img: 'wines/folgorosa-white.png', hasImg: true, noImg: false, story: "À Torres Vedras, rafraîchie par les brises de l'Atlantique, la Quinta da Folgorosa cultive la vigne depuis 1711. Ce blanc d'assemblage en est la version la plus saline et tendue.", storyEn: "In Torres Vedras, cooled by Atlantic breezes, Quinta da Folgorosa has grown vines since 1711. This blended white is its most saline, taut expression." },
-        { id: 'folg-tinto', name: 'Folgorosa Tinto', vintage: '2018', grapes: 'Touriga Nacional 50% · Aragonez 40% · Alicante Bouschet 10%', alc: '13,5 %', note: 'Pourpre, cerise et prune. Tannins souples et longue finale.', noteEn: 'Purple hue, cherry and plum. Soft tannins and a long finish.', pairing: 'Viandes rouges, fromages affinés', pairingEn: 'Red meats, aged cheeses', price: '21,95 $', priceNum: 21.95, saqCaseNum: 108.60, feeCaseNum: 23.10, stockCases: 15, img: 'wines/folgorosa-red.png', hasImg: true, noImg: false, story: "La Quinta da Folgorosa (1711) marie cépages autochtones et vinification précise en cuve. Ce rouge assemble Touriga Nacional et Aragonez : fruité gourmand, tannins souples.", storyEn: "Quinta da Folgorosa (1711) blends native grapes with precise tank vinification. This red combines Touriga Nacional and Aragonez: generous fruit, soft tannins." },
+        { id: 'folg-tinto', name: 'Folgorosa Tinto', vintage: '2018', grapes: 'Touriga Nacional 50% · Aragonez 40% · Alicante Bouschet 10%', alc: '13,5 %', note: 'Pourpre, cerise et prune. Tannins souples et longue finale.', noteEn: 'Purple hue, cherry and plum. Soft tannins and a long finish.', pairing: 'Viandes rouges, fromages affinés', pairingEn: 'Red meats, aged cheeses', price: '21,95 $', priceNum: 21.95, saqCaseNum: 108.60, feeCaseNum: 23.10, stockCases: 0, img: 'wines/folgorosa-red.png', hasImg: true, noImg: false, story: "La Quinta da Folgorosa (1711) marie cépages autochtones et vinification précise en cuve. Ce rouge assemble Touriga Nacional et Aragonez : fruité gourmand, tannins souples.", storyEn: "Quinta da Folgorosa (1711) blends native grapes with precise tank vinification. This red combines Touriga Nacional and Aragonez: generous fruit, soft tannins." },
         { id: 'folg-alvarinho', name: 'Folgorosa Alvarinho', vintage: '2024', grapes: 'Alvarinho 100%', alc: '12,5 %', note: 'Jaune pâle, fruits tropicaux et agrumes. Frais, équilibré, beau volume.', noteEn: 'Pale yellow, tropical fruit and citrus. Fresh, balanced, good body.', pairing: 'Poisson, viande blanche, fromages relevés', pairingEn: 'Fish, white meat, sharp cheeses', price: '26,45 $', priceNum: 26.45, saqCaseNum: 133.20, feeCaseNum: 25.50, stockCases: 12, img: 'wines/folgorosa-alvarinho.png', hasImg: true, noImg: false, story: "Rare si loin du Minho, l'Alvarinho trouve à Torres Vedras un profil solaire mais tendu — signature du terroir atlantique de la Quinta da Folgorosa.", storyEn: "Rare this far from the Minho, Alvarinho finds a sunny yet taut profile in Torres Vedras — the signature of Quinta da Folgorosa's Atlantic terroir." },
         { id: 'folg-castelao', name: 'Folgorosa Castelão', vintage: '2021', grapes: 'Castelão 100%', alc: '13,0 %', note: 'Rouge rubis éclatant. Arômes délicats de fraises, mûres, cannelle et notes terreuses. Tannins élégants et soyeux, longue finale.', noteEn: 'Bright ruby red. Delicate aromas of strawberry, blackberry, cinnamon and earthy notes. Elegant, silky tannins, long finish.', pairing: 'Poissons gras et viandes confites', pairingEn: 'Fatty fish and confit meats', price: '26,45 $', priceNum: 26.45, saqCaseNum: 133.20, feeCaseNum: 25.50, stockCases: 12, img: 'wines/folgorosa-castelao.png', hasImg: true, noImg: false, story: "Cépage emblématique de la région de Lisbonne, le Castelão donne ici un rouge élégant et épicé, vinifié en pureté par la famille de la Quinta da Folgorosa.", storyEn: "The signature grape of the Lisbon region, Castelão yields an elegant, spiced red here, vinified in purity by the Quinta da Folgorosa family." },
       ],
@@ -1190,6 +1206,14 @@ class Component extends DCLogic {
 
   // ---------- lifecycle ----------
   componentDidMount() {
+    try {
+      const qp = new URLSearchParams(window.location.search);
+      const kind = qp.get('paid') === '1' ? 'wine' : (qp.get('tasting') === '1' ? 'tasting' : null);
+      if (kind) {
+        this.setState({ paidPopup: kind });
+        history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
+    } catch (e) {}
     try {
       if (localStorage.getItem('bm_age_ok') === '1') this.setState({ ageGateOpen: false });
     } catch (e) {}
@@ -1595,7 +1619,7 @@ class Component extends DCLogic {
             : "flex:1;width:100%;min-height:0;background-image:url('" + v.img + "');background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 20px 32px rgba(35,32,27,.32));") : '',
           closeHint: this.lang === 'en' ? 'Click to close' : 'Cliquez pour fermer',
           inCart: n > 0,
-          addBtnLabel: comingSoon ? (en ? 'Coming soon' : 'Bientôt disponible')
+          addBtnLabel: comingSoon ? (en ? 'Available Dec 6' : 'Disponible le 6 déc.')
             : soldOut ? (en ? 'Unavailable' : 'Indisponible')
             : (atMax ? (en ? '✓ Max in cart · ' + n : '✓ Max au panier · ' + n)
             : (n > 0 ? inCartLabel(n) : addLabel)),
@@ -1604,7 +1628,7 @@ class Component extends DCLogic {
           addBtnBorder: greyBtn ? 'var(--line)' : 'var(--wine)',
           caseHint: this.lang === 'en' ? ('1 box = ' + (v.boxSize || 6) + ' bottles') : ('1 caisse = ' + (v.boxSize || 6) + ' bouteilles'),
           comingToSaq: comingSoon,
-          comingToSaqText: this.lang === 'en' ? 'Arriving soon in SAQ inventory' : 'Bientôt en inventaire à la SAQ',
+          comingToSaqText: this.lang === 'en' ? 'Orders open December 6, 2026' : 'Commandes dès le 6 décembre 2026',
           add: (v.id && !addDisabled) ? () => this.addToCart(v.id) : () => {},
         };
       }),
@@ -1784,6 +1808,14 @@ class Component extends DCLogic {
       reviewsArrowDeg: this.state.reviewsOpen ? 180 : 0,
       toggleReviews: () => this.setState((s) => ({ reviewsOpen: !s.reviewsOpen })),
       menuOpen: this.state.menuOpen,
+      paidOpen: !!this.state.paidPopup,
+      closePaid: () => this.setState({ paidPopup: null }),
+      paidTitle: this.lang === 'en' ? 'Thank you — payment received' : 'Merci ! Paiement reçu',
+      paidLine1: this.lang === 'en' ? 'Check your email: your invoice is on its way.' : 'Consultez vos courriels : votre facture vous a été envoyée.',
+      paidLine2: this.state.paidPopup === 'tasting'
+        ? (this.lang === 'en' ? 'We look forward to seeing you at the tasting.' : 'Au plaisir de vous accueillir à la dégustation.')
+        : (this.lang === 'en' ? 'In the coming days, the SAQ will contact you once your order reaches the branch you chose.' : 'Dans les prochains jours, la SAQ vous contactera dès que votre commande sera arrivée à la succursale choisie.'),
+      paidClose: this.lang === 'en' ? 'Close' : 'Fermer',
       menuArrowDeg: this.state.menuOpen ? 180 : 0,
       toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
       toggleLang: this.toggleLang,
