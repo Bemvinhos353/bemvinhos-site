@@ -58,6 +58,7 @@
     .bm-feat-date > div:nth-child(2){ font-size:40px !important; }
     .bm-feat-pay{ border-top:1px solid rgba(245,240,230,.2); padding-top:20px; }
     .bm-feat-pay button{ white-space:normal !important; }
+    .bm-past .bm-feat-date, .bm-past .bm-feat-pay{ border-color:var(--line) !important; }
   }
 </style>
 </helmet>
@@ -85,6 +86,19 @@
 </sc-if>
 
 <div style="overflow-x:hidden;">
+
+<!-- PAYMENT CONFIRMATION -->
+<sc-if value="{{ paidOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closePaid }}" style="position:fixed;inset:0;z-index:190;background:rgba(35,32,27,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;">
+    <div onClick="{{ stop }}" style="background:var(--bg);border-radius:14px;width:460px;max-width:100%;padding:38px 32px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);">
+      <div style="width:58px;height:58px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-size:28px;">✓</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin:0 0 14px;">{{ paidTitle }}</h3>
+      <p style="font-size:15px;line-height:1.6;color:var(--ink);margin:0 0 10px;">{{ paidLine1 }}</p>
+      <p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 24px;text-wrap:pretty;">{{ paidLine2 }}</p>
+      <button onClick="{{ closePaid }}" style="background:var(--wine);color:#F5F0E6;border:none;border-radius:40px;padding:13px 30px;font-size:14px;font-weight:600;cursor:pointer;">{{ paidClose }}</button>
+    </div>
+  </div>
+</sc-if>
 
 <!-- NAV -->
 <nav class="bm-nav" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(236,230,217,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);">
@@ -608,42 +622,46 @@
   <div style="max-width:1160px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:60px;align-items:end;margin-bottom:56px;">
       <div>
-        <div id="t-deg-eye" style="font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;">Dégustations · jeudi 26 novembre</div>
+        <div id="t-deg-eye" style="font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;">Dégustations · dimanche 27 décembre</div>
         <h2 id="t-deg-title" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:54px;line-height:1.02;margin:0;">Goûtez avant de raconter.</h2>
       </div>
       <p id="t-deg-lead" style="font-size:16px;line-height:1.65;color:var(--ink-soft);margin:0;">Des soirées intimes où l'on ouvre les bouteilles et le carnet du vigneron. Pour restaurateurs comme pour amateurs en quête de pépites.</p>
     </div>
 
     <!-- featured next event -->
-    <div id="billet" class="bm-feat" style="background:var(--ink);color:var(--bg);border-radius:12px;padding:38px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:24px;">
+    <div id="billet" class="bm-feat" style="background:var(--ink);color:var(--bg);border-radius:12px;padding:38px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:12px;">
       <div class="bm-feat-date" style="text-align:center;border-right:1px solid rgba(245,240,230,.2);padding-right:36px;">
-        <div id="t-feat-wd" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);">JEUDI</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;line-height:1;">26</div>
-        <div id="t-feat-mon" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.1em;opacity:.7;">NOV 2026</div>
+        <div id="t-feat-wd" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);">DIMANCHE</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;line-height:1;">27</div>
+        <div id="t-feat-mon" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.1em;opacity:.7;">DÉC 2026</div>
       </div>
       <div>
-        <div id="t-feat-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;">DÎNER-DÉGUSTATION · PORTO MAR, VIEUX-MONTRÉAL</div>
+        <div id="t-feat-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;">DÎNER-DÉGUSTATION · VIVA, PLATEAU-MONT-ROYAL</div>
         <h3 id="t-feat-title" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin:0 0 8px;">Six accords pour repartir comblé</h3>
-        <p style="font-size:14.5px;line-height:1.6;color:rgba(245,240,230,.75);margin:0;"><span id="t-feat-desc">19 h 15 au</span> <a href="https://www.quaiouest.ca/" target="_blank" rel="noopener" style="color:var(--gold);">Porto Mar</a>, <span id="t-feat-desc2">201, place d'Youville. Servis du plus léger au plus riche.</span></p>
+        <p style="font-size:14.5px;line-height:1.6;color:rgba(245,240,230,.75);margin:0;"><span id="t-feat-desc">Au restaurant</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Viva+107+Rue+Rachel+E+Montr%C3%A9al+QC+H2W+1C8" target="_blank" rel="noopener" style="color:var(--gold);">Viva</a>, <span id="t-feat-desc2">107, rue Rachel Est, Montréal (QC) H2W 1C8. Servis dans l'ordre ci-dessous.</span></p>
       </div>
       <div class="bm-feat-pay" style="text-align:center;min-width:0;">
         <div id="t-feat-price" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;">85 $</div>
         <div id="t-feat-incl" style="font-size:11.5px;color:rgba(245,240,230,.75);margin-bottom:6px;">par personne · taxes et pourboire inclus</div>
-        <div id="t-feat-spots" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:4px;">Plus que 12 places sur 30</div>
-        <div id="t-feat-close" style="font-size:12px;color:rgba(245,240,230,.7);margin-bottom:14px;">Réservez avant le 19 novembre</div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
-          <button onClick="{{ seatDec }}" style="width:30px;height:30px;border:1px solid rgba(245,240,230,.4);background:transparent;color:#F5F0E6;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">−</button>
-          <span style="font-size:14px;min-width:70px;">{{ seatLabel }}</span>
-          <button onClick="{{ seatInc }}" style="width:30px;height:30px;border:1px solid rgba(245,240,230,.4);background:transparent;color:#F5F0E6;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">+</button>
+        <div id="t-feat-spots" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">30 places disponibles</div>
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <button onClick="{{ seatDec }}" aria-label="Une place de moins" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(245,240,230,.4);background:none;color:#F5F0E6;font-size:17px;line-height:1;cursor:pointer;">−</button>
+          <span style="font-size:13.5px;min-width:86px;">{{ seatLabel }}</span>
+          <button onClick="{{ seatInc }}" aria-label="Une place de plus" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(245,240,230,.4);background:none;color:#F5F0E6;font-size:17px;line-height:1;cursor:pointer;">+</button>
         </div>
-        <button onClick="{{ payTasting }}" style="display:block;width:100%;background:#F5F0E6;color:var(--wine);border:none;border-radius:40px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;margin-bottom:8px;">{{ payTastingLabel }}</button>
-        <sc-if value="{{ tastingErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#F2B8A8;margin-bottom:8px;">{{ tastingErrMsg }}</div></sc-if>
+        <div>
+          <button onClick="{{ payTasting }}" style="background:var(--wine);color:#F5F0E6;border:none;border-radius:40px;padding:13px 28px;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap;">{{ payTastingLabel }}</button>
+        </div>
+        <sc-if value="{{ tastingErr }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:#F2B8A8;margin-top:10px;">{{ tastingErrMsg }}</div>
+        </sc-if>
       </div>
     </div>
 
-    <!-- pairing menu -->
-    <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 38px;margin-bottom:48px;">
-      <div id="t-menu-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Le menu, dans l'ordre du service</div>
+    <!-- pairing menu (always shown under the date banner) -->
+    <div style="margin-bottom:48px;">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 38px;margin-bottom:0;">
+      <div id="t-menu-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Le menu, dans l'ordre du service — Viva, 27 décembre</div>
       <div style="display:flex;flex-direction:column;">
         <sc-for list="{{ pairings }}" as="p" hint-placeholder-count="6">
           <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);">
@@ -660,6 +678,84 @@
         </sc-for>
       </div>
     </div>
+    </div>
+
+    <!-- next tasting -->
+    <div class="bm-feat" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:30px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:24px;">
+      <div class="bm-feat-date" style="text-align:center;border-right:1px solid var(--line);padding-right:36px;">
+        <div id="t-next-mon" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;color:var(--wine);">JANVIER</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1.1;">TBD</div>
+        <div style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);">2027</div>
+      </div>
+      <div>
+        <div id="t-next-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;">PROCHAINE DÉGUSTATION</div>
+        <h3 id="t-next-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin:0 0 6px;">Date et lieu à confirmer</h3>
+        <p id="t-next-desc" style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;">Inscrivez-vous plus bas pour être les premiers avisés.</p>
+      </div>
+      <div class="bm-feat-pay" style="text-align:center;">
+        <a id="t-next-btn" href="#t-notify-title" style="display:inline-block;background:var(--wine);color:#F5F0E6;text-decoration:none;border-radius:40px;padding:12px 24px;font-size:14px;font-weight:600;white-space:nowrap;">Me tenir informé</a>
+      </div>
+    </div>
+
+    <!-- past tasting: Porto Mar (menu hidden until "Voir le menu") -->
+    <div id="t-past-eye" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 10px;">Dégustation passée</div>
+    <div class="bm-feat bm-past" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:30px 40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;margin-bottom:12px;">
+      <div class="bm-feat-date" style="text-align:center;border-right:1px solid var(--line);padding-right:36px;">
+        <div id="t-past-wd" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;color:var(--wine);">JEUDI</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1.1;">26</div>
+        <div id="t-past-mon" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);">NOV 2026</div>
+      </div>
+      <div>
+        <div id="t-past-kicker" style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px;">DÎNER-DÉGUSTATION · PORTO MAR, VIEUX-MONTRÉAL</div>
+        <h3 id="t-past-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;margin:0 0 6px;">Six accords pour repartir comblé</h3>
+        <p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;"><span id="t-past-desc">19 h 15 au</span> <a href="https://www.quaiouest.ca/" target="_blank" rel="noopener" style="color:var(--wine);">Porto Mar</a>, <span id="t-past-desc2">201, place d'Youville. Servis du plus léger au plus riche.</span></p>
+      </div>
+      <div class="bm-feat-pay" style="text-align:center;">
+        <div id="t-past-soldout" style="display:inline-block;padding:9px 20px;border:2px solid var(--ink);border-radius:40px;font-family:'Courier Prime',monospace;font-size:14px;font-weight:700;letter-spacing:.22em;color:var(--ink);">COMPLET</div>
+        <div id="t-past-thanks" style="font-size:12px;color:var(--ink-soft);margin-top:10px;">Merci à tous nos invités !</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;grid-column:1 / -1;margin:-14px 0 -18px;">
+        <button onClick="{{ toggleMenu }}" aria-label="{{ pastMenuToggle }}" style="background:none;border:none;cursor:pointer;padding:8px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <svg width="34" height="30" viewBox="0 0 34 30" fill="none" aria-hidden="true" style="animation:bmvine 2.6s ease-in-out infinite;">
+            <path d="M17 3c-3.4 1.6-5.6 4.4-5.6 7.6 0 2.4 1.5 4 3.6 4 1.8 0 3-1.1 3-2.6 0-1.3-.9-2.2-2-2.2" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M17 3c3.4 1.6 5.6 4.4 5.6 7.6" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12.2" cy="17.4" r="2.5" fill="var(--wine)"/>
+            <circle cx="17" cy="19.6" r="2.5" fill="var(--wine)"/>
+            <circle cx="21.8" cy="17.4" r="2.5" fill="var(--wine)"/>
+            <circle cx="17" cy="24.4" r="2.3" fill="var(--wine-deep)"/>
+          </svg>
+          <span style="font-family:'Courier Prime',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);">{{ pastMenuToggle }}</span>
+          <svg width="20" height="9" viewBox="0 0 20 9" fill="none" aria-hidden="true" style="animation:bmcue 1.9s ease-in-out infinite;transform:rotate({{ menuArrowDeg }}deg);">
+            <path d="M2 2l8 5 8-5" stroke="var(--wine)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:bmrise .5s ease-out both;margin-bottom:24px;">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:34px 38px;">
+      <div style="font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">{{ pastMenuEye }}</div>
+      <div style="display:flex;flex-direction:column;">
+        <sc-for list="{{ pastPairings }}" as="p" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1;color:var(--wine);">{{ p.n }}</div>
+            <div style="min-width:0;">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;">
+                <span style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.15;">{{ p.wine }}</span>
+                <span style="color:var(--gold);font-size:13px;">✦</span>
+                <span style="font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;line-height:1.15;color:var(--ink-soft);">{{ p.dish }}</span>
+              </div>
+              <div style="font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin-top:5px;text-wrap:pretty;">{{ p.why }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </div>
+    </sc-if>
+    <div style="height:24px;"></div>
+
 
     <!-- registry -->
     <div style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;align-items:center;">
@@ -877,6 +973,8 @@ class Component extends DCLogic {
     reserveTag: '',
     reviewDone: false,
     reviewsOpen: false,
+    menuOpen: false,
+    paidPopup: null,
   };
 
   lang = 'fr';
@@ -907,7 +1005,8 @@ class Component extends DCLogic {
     // Private codes — not guessable. Friends = 75 %, restaurants = 50 %.
     'VIP75@BEM': { pct: 75, label: 'Ami·e — 75 %' },
     'VIP50@VINHOS': { pct: 50, label: 'Restaurant — 50 %' },
-    'AIRBUS50@BEM': { pct: 50, label: 'Airbus — 50 %' },
+    'TASTING40@BEM': { pct: 40, label: 'Dégustation — 40 %' },
+    'VIPBEM@27': { pct: 27, label: 'Bonne année 2027 — 27 %' },
   };
   lookupPromo(raw) {
     const key = (raw || '').trim().toUpperCase();
@@ -947,7 +1046,9 @@ class Component extends DCLogic {
   //  arrive at the SAQ, e.g.  COMING_SOON_WINERIES = [];
   // ===========================================================================
   COMING_SOON_WINERIES = ['Vinha dos 9'];
-  isComingSoon(wineryName) { return this.COMING_SOON_WINERIES.includes(wineryName); }
+  // Opens automatically on this date (Montréal time). Must match the Stripe file.
+  COMING_SOON_UNTIL = Date.parse('2026-12-06T00:00:00-05:00');
+  isComingSoon(wineryName) { return Date.now() < this.COMING_SOON_UNTIL && this.COMING_SOON_WINERIES.includes(wineryName); }
 
   // Available cases for a wine. null/undefined stock = unlimited (no cap).
   stockFor(id) {
@@ -1002,7 +1103,7 @@ class Component extends DCLogic {
       noteEn: "At the heart of Torres Vedras, a family quinta blending Portuguese grapes with precise stainless-steel vinification.",
       wines: [
         { id: 'folg-branco', name: 'Folgorosa Branco', vintage: '2021', grapes: 'Arinto 50% · Viosinho 30% · Viognier 20%', alc: '12,5 %', note: 'Jaune pâle, agrumes frais, mangue et ananas. Vif et fruité, belle acidité.', noteEn: 'Pale yellow, fresh citrus, mango and pineapple. Vivid and fruity, lovely acidity.', pairing: 'Poissons et salades', pairingEn: 'Fish and salads', price: '21,95 $', priceNum: 21.95, saqCaseNum: 108.60, feeCaseNum: 23.10, stockCases: 15, img: 'wines/folgorosa-white.png', hasImg: true, noImg: false, story: "À Torres Vedras, rafraîchie par les brises de l'Atlantique, la Quinta da Folgorosa cultive la vigne depuis 1711. Ce blanc d'assemblage en est la version la plus saline et tendue.", storyEn: "In Torres Vedras, cooled by Atlantic breezes, Quinta da Folgorosa has grown vines since 1711. This blended white is its most saline, taut expression." },
-        { id: 'folg-tinto', name: 'Folgorosa Tinto', vintage: '2018', grapes: 'Touriga Nacional 50% · Aragonez 40% · Alicante Bouschet 10%', alc: '13,5 %', note: 'Pourpre, cerise et prune. Tannins souples et longue finale.', noteEn: 'Purple hue, cherry and plum. Soft tannins and a long finish.', pairing: 'Viandes rouges, fromages affinés', pairingEn: 'Red meats, aged cheeses', price: '21,95 $', priceNum: 21.95, saqCaseNum: 108.60, feeCaseNum: 23.10, stockCases: 15, img: 'wines/folgorosa-red.png', hasImg: true, noImg: false, story: "La Quinta da Folgorosa (1711) marie cépages autochtones et vinification précise en cuve. Ce rouge assemble Touriga Nacional et Aragonez : fruité gourmand, tannins souples.", storyEn: "Quinta da Folgorosa (1711) blends native grapes with precise tank vinification. This red combines Touriga Nacional and Aragonez: generous fruit, soft tannins." },
+        { id: 'folg-tinto', name: 'Folgorosa Tinto', vintage: '2018', grapes: 'Touriga Nacional 50% · Aragonez 40% · Alicante Bouschet 10%', alc: '13,5 %', note: 'Pourpre, cerise et prune. Tannins souples et longue finale.', noteEn: 'Purple hue, cherry and plum. Soft tannins and a long finish.', pairing: 'Viandes rouges, fromages affinés', pairingEn: 'Red meats, aged cheeses', price: '21,95 $', priceNum: 21.95, saqCaseNum: 108.60, feeCaseNum: 23.10, stockCases: 0, img: 'wines/folgorosa-red.png', hasImg: true, noImg: false, story: "La Quinta da Folgorosa (1711) marie cépages autochtones et vinification précise en cuve. Ce rouge assemble Touriga Nacional et Aragonez : fruité gourmand, tannins souples.", storyEn: "Quinta da Folgorosa (1711) blends native grapes with precise tank vinification. This red combines Touriga Nacional and Aragonez: generous fruit, soft tannins." },
         { id: 'folg-alvarinho', name: 'Folgorosa Alvarinho', vintage: '2024', grapes: 'Alvarinho 100%', alc: '12,5 %', note: 'Jaune pâle, fruits tropicaux et agrumes. Frais, équilibré, beau volume.', noteEn: 'Pale yellow, tropical fruit and citrus. Fresh, balanced, good body.', pairing: 'Poisson, viande blanche, fromages relevés', pairingEn: 'Fish, white meat, sharp cheeses', price: '26,45 $', priceNum: 26.45, saqCaseNum: 133.20, feeCaseNum: 25.50, stockCases: 12, img: 'wines/folgorosa-alvarinho.png', hasImg: true, noImg: false, story: "Rare si loin du Minho, l'Alvarinho trouve à Torres Vedras un profil solaire mais tendu — signature du terroir atlantique de la Quinta da Folgorosa.", storyEn: "Rare this far from the Minho, Alvarinho finds a sunny yet taut profile in Torres Vedras — the signature of Quinta da Folgorosa's Atlantic terroir." },
         { id: 'folg-castelao', name: 'Folgorosa Castelão', vintage: '2021', grapes: 'Castelão 100%', alc: '13,0 %', note: 'Rouge rubis éclatant. Arômes délicats de fraises, mûres, cannelle et notes terreuses. Tannins élégants et soyeux, longue finale.', noteEn: 'Bright ruby red. Delicate aromas of strawberry, blackberry, cinnamon and earthy notes. Elegant, silky tannins, long finish.', pairing: 'Poissons gras et viandes confites', pairingEn: 'Fatty fish and confit meats', price: '26,45 $', priceNum: 26.45, saqCaseNum: 133.20, feeCaseNum: 25.50, stockCases: 12, img: 'wines/folgorosa-castelao.png', hasImg: true, noImg: false, story: "Cépage emblématique de la région de Lisbonne, le Castelão donne ici un rouge élégant et épicé, vinifié en pureté par la famille de la Quinta da Folgorosa.", storyEn: "The signature grape of the Lisbon region, Castelão yields an elegant, spiced red here, vinified in purity by the Quinta da Folgorosa family." },
       ],
@@ -1101,20 +1202,36 @@ class Component extends DCLogic {
     't-f2-wine': { fr: 'Vins (prix SAQ, taxes incluses)', en: 'Wines (SAQ price, taxes incl.)' },
     't-f2-total': { fr: 'Payable en succursale', en: 'Payable in branch' },
     't-f2-note': { fr: 'Réglé directement à la SAQ au moment de la cueillette. Nous y déposons votre commande dès réception des frais d\u2019agence.', en: 'Paid directly to the SAQ at pickup. We place your order there as soon as the agency fee is received.' },
-    't-deg-eye': { fr: 'Dégustations · jeudi 26 novembre', en: 'Tastings · Thursday, November 26' },
+    't-deg-eye': { fr: 'Dégustations · dimanche 27 décembre', en: 'Tastings · Sunday, December 27' },
     't-deg-title': { fr: 'Goûtez avant de raconter.', en: 'Taste before you tell.' },
     't-deg-lead': { fr: "Des soirées intimes où l'on ouvre les bouteilles et le carnet du vigneron. Pour restaurateurs comme pour amateurs en quête de pépites.", en: 'Intimate evenings where we open the bottles and the winemaker\u2019s notebook. For restaurateurs and gem-hunting enthusiasts alike.' },
     't-feat-title': { fr: 'Six accords pour repartir comblé', en: 'Six pairings that leave you satisfied' },
-    't-feat-eye': { fr: 'DÎNER-DÉGUSTATION · PORTO MAR, VIEUX-MONTRÉAL', en: 'TASTING DINNER · PORTO MAR, OLD MONTREAL' },
+    't-feat-eye': { fr: 'DÎNER-DÉGUSTATION · VIVA, PLATEAU-MONT-ROYAL', en: 'TASTING DINNER · VIVA, PLATEAU-MONT-ROYAL' },
     't-feat-price': { fr: '85 $', en: '$85' },
     't-feat-incl': { fr: 'par personne · taxes et pourboire inclus', en: 'per person · tax and tip included' },
-    't-feat-wd': { fr: 'JEUDI', en: 'THURSDAY' },
-    't-feat-mon': { fr: 'NOV 2026', en: 'NOV 2026' },
-    't-feat-desc': { fr: '19 h 15 au', en: '7:15 pm at' },
-    't-feat-desc2': { fr: "201, place d'Youville. Servis du plus léger au plus riche.", en: "201 Place d'Youville. Served lightest to richest." },
-    't-feat-spots': { fr: 'Plus que 12 places sur 30', en: 'Only 12 of 30 seats left' },
+    't-feat-wd': { fr: 'DIMANCHE', en: 'SUNDAY' },
+    't-feat-mon': { fr: 'DÉC 2026', en: 'DEC 2026' },
+    't-feat-desc': { fr: 'Au restaurant', en: 'At' },
+    't-feat-desc2': { fr: "107, rue Rachel Est, Montréal (QC) H2W 1C8. Servis dans l'ordre ci-dessous.", en: '107 Rachel St. East, Montréal, QC H2W 1C8. Served in the order below.' },
+    't-feat-soldout': { fr: 'COMPLET', en: 'SOLD OUT' },
+    't-feat-thanks': { fr: 'Merci à tous nos invités !', en: 'Thank you to all our guests!' },
+    't-next-mon': { fr: 'JANVIER', en: 'JANUARY' },
+    't-past-eye': { fr: 'Dégustation passée', en: 'Past tasting' },
+    't-past-wd': { fr: 'JEUDI', en: 'THURSDAY' },
+    't-past-mon': { fr: 'NOV 2026', en: 'NOV 2026' },
+    't-past-kicker': { fr: 'DÎNER-DÉGUSTATION · PORTO MAR, VIEUX-MONTRÉAL', en: 'TASTING DINNER · PORTO MAR, OLD MONTREAL' },
+    't-past-title': { fr: 'Six accords pour repartir comblé', en: 'Six pairings that leave you satisfied' },
+    't-past-desc': { fr: '19 h 15 au', en: '7:15 pm at' },
+    't-past-desc2': { fr: "201, place d'Youville. Servis du plus léger au plus riche.", en: "201 Place d'Youville. Served lightest to richest." },
+    't-past-soldout': { fr: 'COMPLET', en: 'SOLD OUT' },
+    't-past-thanks': { fr: 'Merci à tous nos invités !', en: 'Thank you to all our guests!' },
+    't-next-eye': { fr: 'PROCHAINE DÉGUSTATION', en: 'NEXT TASTING' },
+    't-next-title': { fr: 'Date et lieu à confirmer', en: 'Date and venue to be confirmed' },
+    't-next-desc': { fr: 'Inscrivez-vous plus bas pour être les premiers avisés.', en: 'Sign up below to be the first to know.' },
+    't-next-btn': { fr: 'Me tenir informé', en: 'Keep me posted' },
+    't-feat-spots': { fr: '30 places disponibles', en: '30 seats available' },
     't-feat-close': { fr: 'Réservez avant le 19 novembre', en: 'Reservations close November 19' },
-    't-menu-eye': { fr: "Le menu, dans l'ordre du service", en: 'The menu, in order of service' },
+    't-menu-eye': { fr: "Le menu, dans l'ordre du service — Viva, 27 décembre", en: 'The menu, in order of service — Viva, December 27' },
     't-notify-title': { fr: 'Soyez au courant des prochaines dégustations', en: 'Be first to know about upcoming tastings' },
     't-notify-lead': { fr: "Inscrivez-vous au registre. On vous écrit en primeur dès qu'une date s'ouvre, avant l'annonce publique.", en: 'Join the registry. We write you first the moment a date opens, before any public announcement.' },
     't-notify-btn': { fr: "M'inscrire", en: 'Sign me up' },
@@ -1133,6 +1250,7 @@ class Component extends DCLogic {
     't-f2-lbl': { fr: 'Facture 2', en: 'Invoice 2' },
     't-pay-f1': { fr: 'BEMVINHOS · Facture 1', en: 'BEMVINHOS · Invoice 1' },
     't-av-toggle': { fr: 'Voir les avis', en: 'See the reviews' },
+    't-menu-toggle': { fr: 'Voir le menu', en: 'See the menu' },
     't-av-form-title': { fr: 'Laissez-nous un mot', en: 'Leave us a word' },
     't-av-form-lead': { fr: 'Votre avis nous est envoyé par courriel. Nous le publions sur le site seulement avec votre accord.', en: 'Your review is emailed to us. We publish it on the site only with your consent.' },
     't-con-eye': { fr: 'Parlons-nous', en: 'Let\u2019s talk' },
@@ -1149,6 +1267,14 @@ class Component extends DCLogic {
 
   // ---------- lifecycle ----------
   componentDidMount() {
+    try {
+      const qp = new URLSearchParams(window.location.search);
+      const kind = qp.get('paid') === '1' ? 'wine' : (qp.get('tasting') === '1' ? 'tasting' : null);
+      if (kind) {
+        this.setState({ paidPopup: kind });
+        history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
+    } catch (e) {}
     try {
       if (localStorage.getItem('bm_age_ok') === '1') this.setState({ ageGateOpen: false });
     } catch (e) {}
@@ -1212,7 +1338,8 @@ class Component extends DCLogic {
   loadWineSheet() {
     const url = this.WINE_SHEET_CSV_URL || (this.USE_LOCAL_CSV ? 'data/wines.csv' : '');
     if (!url) return;
-    fetch(url)
+    // never use a cached copy — stock / prices must always be current
+    fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now(), { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error('http'); return r.text(); })
       .then((txt) => {
         const data = this.wineriesFromCsv(txt);
@@ -1554,7 +1681,7 @@ class Component extends DCLogic {
             : "flex:1;width:100%;min-height:0;background-image:url('" + v.img + "');background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 20px 32px rgba(35,32,27,.32));") : '',
           closeHint: this.lang === 'en' ? 'Click to close' : 'Cliquez pour fermer',
           inCart: n > 0,
-          addBtnLabel: comingSoon ? (en ? 'Coming soon' : 'Bientôt disponible')
+          addBtnLabel: comingSoon ? (en ? 'Available Dec 6' : 'Disponible le 6 déc.')
             : soldOut ? (en ? 'Unavailable' : 'Indisponible')
             : (atMax ? (en ? '✓ Max in cart · ' + n : '✓ Max au panier · ' + n)
             : (n > 0 ? inCartLabel(n) : addLabel)),
@@ -1563,7 +1690,7 @@ class Component extends DCLogic {
           addBtnBorder: greyBtn ? 'var(--line)' : 'var(--wine)',
           caseHint: this.lang === 'en' ? ('1 box = ' + (v.boxSize || 6) + ' bottles') : ('1 caisse = ' + (v.boxSize || 6) + ' bouteilles'),
           comingToSaq: comingSoon,
-          comingToSaqText: this.lang === 'en' ? 'Arriving soon in SAQ inventory' : 'Bientôt en inventaire à la SAQ',
+          comingToSaqText: this.lang === 'en' ? 'Orders open December 6, 2026' : 'Commandes dès le 6 décembre 2026',
           add: (v.id && !addDisabled) ? () => this.addToCart(v.id) : () => {},
         };
       }),
@@ -1676,8 +1803,16 @@ class Component extends DCLogic {
       payTastingLabel: this.state.tastingPaying ? '…' : (this.lang === 'en' ? 'Pay ' : 'Payer ') + this.money(85 * (this.state.seats || 1)),
       tastingErr: !!this.state.tastingErr,
       tastingErrMsg: this.lang === 'en' ? 'Payment could not start. Please try again.' : "Le paiement n'a pas pu démarrer. Réessayez.",
-      reserveFeatured: () => this.reserveTasting(this.lang === 'en' ? 'Porto Mar tasting dinner — Thu Nov 26, 7:15 pm' : 'Dîner-dégustation Porto Mar — jeu. 26 nov., 19 h 15'),
+      reserveFeatured: () => this.reserveTasting(this.lang === 'en' ? 'Viva tasting dinner — Sun Dec 27' : 'Dîner-dégustation Viva — dim. 27 déc.'),
       pairings: [
+        ['Vinhos dos 9 Branco 2025', 'Pasteis de Bacalhau', 'Pasteis de Bacalhau', 'Un blanc frais et volumineux qui tient tête à la morue frite.', 'A fresh, full-bodied white that stands up to fried salt cod.'],
+        ['Vinhos dos 9 Rosé 2025', 'Rissóis de Camarão', 'Rissóis de Camarão', 'Sec et fruité, il reste net face aux crevettes.', 'Dry and fruity, it stays crisp against the shrimp.'],
+        ['Folgorosa Castelão 2021', 'Chouriço à Bombeiro', 'Chouriço à Bombeiro', 'Le fruit rouge et la cannelle du Castelão rencontrent le paprika fumé du chouriço.', "The Castelão's red fruit and cinnamon meet the chouriço's smoked paprika."],
+        ['Espumante Branco Bruto', 'Calamari Fritti', 'Calamari Fritti', 'Les bulles fines et sèches nettoient le palais après la friture.', 'Fine, dry bubbles cleanse the palate after the fried dish.'],
+        ['Espumante Rosé Demi-Sec', 'Pizza Caprino', 'Pizza Caprino', 'Le miel de la pizza répond au sucre résiduel du mousseux; le fruit calme le piquant du soppressata.', "The pizza's honey echoes the sparkling wine's residual sugar; the fruit tames the soppressata's heat."],
+        ['Espumante Rosé Bruto', 'Arroz de Mariscos', 'Arroz de Mariscos', 'Le mousseux le plus sec clôt la soirée avec le plat le plus riche.', 'The driest sparkling closes the evening with the richest dish.'],
+      ].map((r, i) => ({ n: String(i + 1), wine: r[0], dish: this.lang === 'en' ? r[2] : r[1], why: this.lang === 'en' ? r[4] : r[3] })),
+      pastPairings: [
         ['Folgorosa Branco 2021', 'Croquettes de morue', 'Cod croquettes', 'Un blanc de quelques années tient tête à la morue frite et salée.', "A white with a few years' age stands up to fried, salty bacalhau."],
         ['Folgorosa Alvarinho 2024', 'Crevettes Porto Mar', 'Porto Mar shrimp', "Frais, citronné et salin : l'accord classique avec les fruits de mer.", 'Fresh, citrusy, saline — the classic seafood match.'],
         ['Cortém Blanc', 'Crevettes épicées', 'Spicy shrimp', "De la texture sans tannin lourd : le piquant ne tourne pas à l'amertume.", "Texture and no heavy tannin, so the heat doesn't turn bitter."],
@@ -1685,6 +1820,8 @@ class Component extends DCLogic {
         ['Folgorosa Castelão', 'Chorizo grillé', 'Grilled chorizo', 'Le fruit rouge et les épices du Castelão rencontrent le paprika et la fumée.', "Castelão's red fruit and spice meet the paprika and smoke."],
         ['Cortém Tinto', 'Fromages portugais', 'Portuguese cheeses', 'Le vin le plus puissant clôt la soirée avec la bouchée la plus riche.', 'The biggest wine closes the evening with the richest bite.'],
       ].map((r, i) => ({ n: String(i + 1), wine: r[0], dish: this.lang === 'en' ? r[2] : r[1], why: this.lang === 'en' ? r[4] : r[3] })),
+      pastMenuToggle: this.state.menuOpen ? (this.lang === 'en' ? 'Hide the menu' : 'Masquer le menu') : (this.lang === 'en' ? 'See the menu' : 'Voir le menu'),
+      pastMenuEye: this.lang === 'en' ? 'The menu, in order of service — Porto Mar, November 26' : "Le menu, dans l'ordre du service — Porto Mar, 26 novembre",
       reserveLabel: this.lang === 'en' ? 'Reserve' : 'Réserver',
       hasReserveTag: !!this.state.reserveTag,
       reserveTagLabel: (this.lang === 'en' ? 'Selected: ' : 'Sélectionné : ') + this.state.reserveTag,
@@ -1742,6 +1879,17 @@ class Component extends DCLogic {
       reviewsOpen: this.state.reviewsOpen,
       reviewsArrowDeg: this.state.reviewsOpen ? 180 : 0,
       toggleReviews: () => this.setState((s) => ({ reviewsOpen: !s.reviewsOpen })),
+      menuOpen: this.state.menuOpen,
+      paidOpen: !!this.state.paidPopup,
+      closePaid: () => this.setState({ paidPopup: null }),
+      paidTitle: this.lang === 'en' ? 'Thank you — payment received' : 'Merci ! Paiement reçu',
+      paidLine1: this.lang === 'en' ? 'Check your email: your invoice is on its way.' : 'Consultez vos courriels : votre facture vous a été envoyée.',
+      paidLine2: this.state.paidPopup === 'tasting'
+        ? (this.lang === 'en' ? 'We look forward to seeing you at the tasting.' : 'Au plaisir de vous accueillir à la dégustation.')
+        : (this.lang === 'en' ? 'In the coming days, the SAQ will contact you once your order reaches the branch you chose.' : 'Dans les prochains jours, la SAQ vous contactera dès que votre commande sera arrivée à la succursale choisie.'),
+      paidClose: this.lang === 'en' ? 'Close' : 'Fermer',
+      menuArrowDeg: this.state.menuOpen ? 180 : 0,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
       toggleLang: this.toggleLang,
       galleryOpen: this.state.galleryOpen,
       toggleGallery: () => this.setState((s) => ({ galleryOpen: !s.galleryOpen })),
